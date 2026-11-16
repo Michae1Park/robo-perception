@@ -29,7 +29,7 @@ an old step 2 is still running: `ros2 node list | sort | uniq -d` must print not
 
 ## Setup (once)
 
-`scripts/install.sh` ([README](../README.md#install)): apt packages, `.venv`, `.venv-sim`, the FoundationPose image
+`scripts/install.sh` ([README](GETTING_STARTED.md#install)): apt packages, `.venv`, `.venv-sim`, the FoundationPose image
 and engines, `ros2/build.sh`, camera extrinsics. Again after moving a camera: `.venv/bin/python sim/write_calibration.py`
 (ground-truth stand-in, I-018).
 
@@ -113,7 +113,7 @@ shelf, the clutter voxels and the robot itself: the dynamic equivalent of adding
 ## Prompt UI
 
 `ui/prompt_ui.py` serves one page (port 8088: `http://<workstation-ip>:8088`, or `http://localhost:8088` through Cursor / `ssh -L`;
-[README](../README.md#prompt-ui-in-the-laptops-browser)):
+[README](GETTING_STARTED.md#prompt-ui-in-the-laptops-browser)):
 type a phrase or give an example image (drop one, or pick a sample from `assets/prompts/`; drag a box around the
 object), press **Pick it up**, and watch the fixed and wrist cameras, what `detect_node` saw, the task's steps and its log.
 
