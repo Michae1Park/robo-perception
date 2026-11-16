@@ -1,9 +1,9 @@
-"""Stack the sim's view (top) and the prompt UI recording (bottom) on one timeline, speed it up, and make GIFs (D-045).
+"""Stack the sim's view (top) and the prompt UI recording (bottom) on one timeline, speed it up, and make GIFs.
 
   .venv/bin/python scripts/demo_gif.py [--speeds 2 3 4] [--width 800] [--fps 10] [--colors 256] [--dither bayer]
   .venv/bin/python scripts/demo_gif.py --motion-speed 8 [--prompt-speed 1.5] [--hold 4] [--split]
 
---motion-speed makes one GIF with a variable speed instead (D-046): the prompting (page load, typing / choosing the
+--motion-speed makes one GIF with a variable speed instead: the prompting (page load, typing / choosing the
 image, and --hold s after Go for the detection) at --prompt-speed, each task at --motion-speed. --split cuts it
 after the first prompt's task into two GIFs, *_image.gif and *_text.gif.
 For the README GIFs (~10 MB each, UI text readable): --split --width 1280 --colors 48 --fps 8 --dither none.

@@ -1,7 +1,7 @@
 # ROS 2 pipeline
 
 The five vision stages as ROS 2 Jazzy nodes, driving the simulated Panda through MoveIt 2 and ros2_control, sequenced
-by a BehaviorTree.CPP task manager. The pipeline only uses what a real cell would have ([D-010](DECISIONS.md#d-010)):
+by a BehaviorTree.CPP task manager. The pipeline only uses what a real cell would have:
 camera images, joint states, calibrated extrinsics, the cell's fixed geometry and a prompt. Ground truth goes only to
 `eval_node` and `sim/episodes.py`.
 
@@ -23,20 +23,20 @@ Workstation, one terminal each (Jazzy is sourced by `.bashrc`).
 | — | ROS data on the laptop | add `foxglove:=true` to step 2, open `ws://192.168.33.118:8765` in Foxglove |
 | — | The sim on the laptop | add `--livestream` to step 1 ([SIM.md](SIM.md#watching-from-the-laptop-livestream)) |
 
-**Pitfalls.** Run one sim at a time: `ros_cell.py` exits if `/clock` already has a publisher (I-030). After restarting
-the sim, restart step 2 too: sim time restarts at 0 and running nodes keep stale TF (I-026). If every move aborts,
-an old step 2 is still running: `ros2 node list | sort | uniq -d` must print nothing (I-031).
+**Pitfalls.** Run one sim at a time: `ros_cell.py` exits if `/clock` already has a publisher. After restarting
+the sim, restart step 2 too: sim time restarts at 0 and running nodes keep stale TF. If every move aborts,
+an old step 2 is still running: `ros2 node list | sort | uniq -d` must print nothing.
 
 ## Setup (once)
 
 `scripts/install.sh` ([README](GETTING_STARTED.md#install)): apt packages, `.venv`, `.venv-sim`, the FoundationPose image
 and engines, `ros2/build.sh`, camera extrinsics. Again after moving a camera: `.venv/bin/python sim/write_calibration.py`
-(ground-truth stand-in, I-018).
+(ground-truth stand-in).
 
 ## Architecture
 
 ```
-Isaac Sim (sim/ros_cell.py) ──RGB-D, /clock, /joint_states──►  ros2_control controllers (inside Isaac, D-015)
+Isaac Sim (sim/ros_cell.py) ──RGB-D, /clock, /joint_states──►  ros2_control controllers (inside Isaac)
    ▲  follow_joint_trajectory / gripper_cmd                          ▲
    │                                                                 │
 MoveIt 2 (move_group, pick_ik) ◄── task_manager (BehaviorTree.CPP) ──┘
@@ -50,7 +50,7 @@ MoveIt 2 (move_group, pick_ik) ◄── task_manager (BehaviorTree.CPP) ──�
 | Package | Language | What |
 |---|---|---|
 | `ppp_interfaces` | msg/srv | `Detect`, `EstimatePose`, `AnalyzeTable`, `PlanGrasps`, `GetPlacements`, `Grasp`, `Placement` |
-| `ppp_geometry` | C++ + pybind11 | Plane RANSAC + sequential RANSAC shared by stages 3 and 5 (D-019) |
+| `ppp_geometry` | C++ + pybind11 | Plane RANSAC + sequential RANSAC shared by stages 3 and 5 |
 | `ppp_spatial` | C++ | `spatial_node` (stage 3): table plane, occupancy grid, points on the table |
 | `ppp_perception` | Python | `detect_node`, `pose_node`, `grasp_node`, `place_node`, `eval_node`, thin wrappers around `vision/` |
 | `ppp_task` | C++ | `task_manager` + `trees/pick_and_place.xml` |
@@ -66,7 +66,7 @@ MoveIt 2 (move_group, pick_ik) ◄── task_manager (BehaviorTree.CPP) ──�
 | `/detect_node/set_prompt` | SetPrompt | prompt UI → detect |
 | `/ppp/fp/{image, depth_image (32FC1 m), camera_info, segmentation}` | Image | detect → FoundationPose |
 | `/ppp/fp/output` | Detection3DArray | FoundationPose → pose_node |
-| `/ppp/fp/foundationpose` `mesh_file_path` | parameter | pose_node → FoundationPose (the target's mesh, D-043) |
+| `/ppp/fp/foundationpose` `mesh_file_path` | parameter | pose_node → FoundationPose (the target's mesh) |
 | `/pose_node/estimate_pose` | EstimatePose | task → pose |
 | `/spatial_node/analyze_table` | AnalyzeTable | grasp → spatial |
 | `/grasp_node/plan_grasps` | PlanGrasps | task → grasp |
@@ -84,16 +84,16 @@ MoveIt 2 (move_group, pick_ik) ◄── task_manager (BehaviorTree.CPP) ──�
 | Place | preplace → straight in → still holding it? → open → back out along the gripper axis |
 | Recover | still holding it → put it back where it was picked; then home |
 
-**Look before you pick** ([D-023](DECISIONS.md#d-023)). The grasp has to suit the place: a side grasp can go into a
+**Look before you pick**. The grasp has to suit the place: a side grasp can go into a
 shelf gap, a top-down one only where there is room above for the hand. So the shelf is seen first, and `SelectPlans` pairs
-placements (upright first, [D-031](DECISIONS.md#d-031)) with grasps (least tilted first). The object is set down in
+placements (upright first) with grasps (least tilted first). The object is set down in
 the placement's rest pose, turned so that a side grasp points into the shelf.
 
-**Clean motions** ([D-037](DECISIONS.md#d-037)). Every pose of a plan must have a collision-free IK solution, and the
+**Clean motions**. Every pose of a plan must have a collision-free IK solution, and the
 solutions are chained: each is seeded with the one before (joint 1 turned towards free-space goals), and **pick_ik**
 returns the solution nearest its seed. The arm therefore keeps one natural configuration, and free-space moves go to
 *joint* targets rather than poses, so the planner can't pick a flipped configuration. Each free-space move tries, in
-order ([D-040](DECISIONS.md#d-040)):
+order:
 
 | # | Planner | Why |
 |---|---|---|
@@ -120,7 +120,7 @@ object), press **Pick it up**, and watch the fixed and wrist cameras, what `dete
 | Step | What happens |
 |---|---|
 | 1 · Which object | `detect_node ~/set_prompt` runs the prompt on the live frame: a text prompt as YOLOE text classes, an example image as a visual prompt, tried as given and padded to two object sizes (`pad_prompt`), best match kept. Its best detection is the object meant |
-| 2 · What it is | The robot's library (per target: the stored example image + text check of `Detect`, and the mesh FoundationPose needs) finds each target; the one whose mask overlaps the prompt's (IoU > 0.5) is it. None: "not one I know" ([D-042](DECISIONS.md#d-042)) |
+| 2 · What it is | The robot's library (per target: the stored example image + text check of `Detect`, and the mesh FoundationPose needs) finds each target; the one whose mask overlaps the prompt's (IoU > 0.5) is it. None: "not one I know" |
 | 3 · The task | `task.launch.py targets:=[<target>]`. Its `Detect` runs the prompt again and sends the prompt's mask to FoundationPose |
 
 | Prompt (sim, pantry cell) | Result |
@@ -129,7 +129,7 @@ object), press **Pick it up**, and watch the fixed and wrist cameras, what `dete
 | "the red can", "red and white can" | tomato can (0.24, 0.50) |
 | "the colorful cube", "the red block" | Rubik's cube (0.48, 0.69) |
 | "the sugar box", "the foam brick" | sugar box (0.45), foam brick (0.35) |
-| "the rubik's cube" | **the foam brick** (0.06): wrong object, [I-040](DECISIONS.md#i-040) |
+| "the rubik's cube" | **the foam brick** (0.06): wrong object |
 | "the white box" | a cup, not one I know |
 | "tomato soup can", "a banana", "brick" | nothing matches (the lying can isn't found by its name) |
 | Example images `assets/prompts/`: mustard, tomato can | mustard (0.63), tomato can (0.58); as given, without padding: 0.37 and nothing |
@@ -142,11 +142,11 @@ object), press **Pick it up**, and watch the fixed and wrist cameras, what `dete
 |---|---|
 | Camera extrinsics through TF vs sim | 0.0 mm, 0.000° (fixed and wrist camera) |
 | Stage 3 in C++ (`spatial_node`) | table z 0.7 mm (true 0), tilt 0.06°, 11 ms |
-| C++ vs numpy RANSAC (D-019 tolerances) | table plane and all shelf supports within 0.5° / 2 mm / 1 % |
+| C++ vs numpy RANSAC | table plane and all shelf supports within 0.5° / 2 mm / 1 % |
 | Stage 1 visual + text check (old layout, 24 scenes) | 20 accepted, all right; the 4 rejected were all wrong |
-| Stage 2 Isaac ROS FoundationPose, live | 0.4–1.4 mm; can 0.5° axis error; mustard 1.4° (sometimes flipped 180° about its axis, I-024) |
-| Motions (D-037) | straight joint-space lines of 2.6–5 rad; via home ~10 rad when the direct line would sweep the held object through the shelf (before: OMPL detours of 10–15 rad) |
-| Episodes (`sim/episodes.py -n 10`) | see [DECISIONS.md D-037](DECISIONS.md#d-037) |
+| Stage 2 Isaac ROS FoundationPose, live | 0.4–1.4 mm; can 0.5° axis error; mustard 1.4° (sometimes flipped 180° about its axis) |
+| Motions | straight joint-space lines of 2.6–5 rad; via home ~10 rad when the direct line would sweep the held object through the shelf (before: OMPL detours of 10–15 rad) |
+| Episodes (`sim/episodes.py -n 10`) | mustard 10/10, tomato can 8/10 (two-board shelf); 3/3 each in the pantry cell |
 
 ## Files
 

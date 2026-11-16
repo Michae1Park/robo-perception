@@ -35,7 +35,7 @@ def points_and_normals(depth_m, K, T_base_cam):
 
 def find_planes(P, n, ok, cfg, cpp=False):
     """Sequential RANSAC on the upward-facing points: fit the biggest horizontal plane, remove its points, repeat.
-    cpp=True runs the loop in C++ (ppp_geometry, D-019). -> list of (height z, inlier pixel mask), lowest first."""
+    cpp=True runs the loop in C++ (ppp_geometry). -> list of (height z, inlier pixel mask), lowest first."""
     idx = np.flatnonzero(ok & (np.abs(n[..., 2]) > np.cos(np.radians(cfg['max_tilt_deg']))))
     pts = P.reshape(-1, 3)[idx]
     kw = dict(dist_thresh=cfg['ransac_dist'], iters=cfg['ransac_iters'], max_tilt_deg=cfg['max_tilt_deg'],

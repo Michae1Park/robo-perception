@@ -11,20 +11,19 @@ One cell (`sim/cell.py`, parameters in `config.yaml` → `sim:`), used two ways:
 
 ## Layout
 
-World frame = robot base (`panda_link0`): z up, z = 0 is the table top. Chosen from the Panda's reach
-([D-035](DECISIONS.md#d-035), [D-040](DECISIONS.md#d-040)): top-down grasps are comfortable 0.5–0.72 m from the
+World frame = robot base (`panda_link0`): z up, z = 0 is the table top. Chosen from the Panda's reach: top-down grasps are comfortable 0.5–0.72 m from the
 base, horizontal placements with the hand 0.1–0.6 m high. Moving the shelf further away cost placements.
 
 | Piece | What |
 |---|---|
 | Robot | Franka Panda on a 20 cm pedestal at the origin. Home faces between the table and the shelf (joint 1 at −45°) |
-| Gripper | Franka Hand with fingers **5 cm longer** than stock (a box continuing each finger, in the sim and in MoveIt's model), squeezing with **140 N** ([D-036](DECISIONS.md#d-036)) |
+| Gripper | Franka Hand with fingers **5 cm longer** than stock (a box continuing each finger, in the sim and in MoveIt's model), squeezing with **140 N** |
 | Table | 0.40 × 0.95 m, long side along y, in front of the robot (x 0.40–0.80 m, y −0.30–0.65 m), top at z = 0 |
 | Pick targets | `006_mustard_bottle` (upright, random yaw ±30°) and `005_tomato_soup_can` (**lying on its side**, any yaw), 0.55–0.65 m from the base |
-| Clutter | Sugar box, foam brick, Rubik's cube: obstacles, never targets. No potted meat can anywhere: YOLOE mistakes it for the tomato can ([I-025](DECISIONS.md#i-025)) |
-| Shelf | Metal pantry, 2.05 m tall: four corner posts and five boards, open at the back and sides ([D-041](DECISIONS.md#d-041)). 0.80 m wide, 0.35 m deep, on the robot's right: front 0.47 m from the base, 0.17 m clear of the table. Board tops at z = −0.35, 0.05, 0.45, 0.95 and 1.30 m; the arm works on 0.05 (0.38 m clear above) and 0.45 (0.48 m) |
+| Clutter | Sugar box, foam brick, Rubik's cube: obstacles, never targets. No potted meat can anywhere: YOLOE mistakes it for the tomato can |
+| Shelf | Metal pantry, 2.05 m tall: four corner posts and five boards, open at the back and sides. 0.80 m wide, 0.35 m deep, on the robot's right: front 0.47 m from the base, 0.17 m clear of the table. Board tops at z = −0.35, 0.05, 0.45, 0.95 and 1.30 m; the arm works on 0.05 (0.38 m clear above) and 0.45 (0.48 m) |
 | Shelf items | Sugar box on the 0.05 m board, Rubik's cube + foam brick on the 0.45 m board: stage 5 must find the space around them |
-| Fixed camera | RealSense D455 (NVIDIA model) on a floor tripod beyond the table's far side, 0.85–0.95 m from the targets, all five items in view. Pinhole 640×480, fx = fy = 615 ([D-007](DECISIONS.md#d-007)) |
+| Fixed camera | RealSense D455 (NVIDIA model) on a floor tripod beyond the table's far side, 0.85–0.95 m from the targets, all five items in view. Pinhole 640×480, fx = fy = 615 |
 | Wrist camera | D455 flat on the side of the hand, looking along the fingers. `robot.look_joints` puts it at (0.12, −0.12, 0.90) looking into the shelf |
 
 Both camera bodies and the tripod are visual only (no colliders), and never appear in their own images.
@@ -74,7 +73,7 @@ on it directly and reports the error against ground truth:
 | Mustard bottle (upright) | 0.49 / 1.48 / 0.92° | 0.7 / 0.2 / 0.6 mm |
 | Tomato can (lying) | 1.14 / 0.94 / 0.58° | 0.2 / 0.4 / 0.7 mm |
 
-~0.9 s per registration. Sim depth is perfect and the masks exact: FoundationPose's best case ([I-015](DECISIONS.md#i-015)).
+~0.9 s per registration. Sim depth is perfect and the masks exact: FoundationPose's best case.
 
 ## Watching from the laptop (livestream)
 
@@ -88,7 +87,7 @@ The workstation renders; the laptop only shows a WebRTC stream.
 
 - Same LAN (or VPN) only: the video is UDP 47998 (+ TCP 49100 signalling), which the SSH tunnel can't carry. One client
   at a time.
-- `scene.py --livestream` is view-only (Replicator never returns data while streaming, [I-002](DECISIONS.md#i-002));
+- `scene.py --livestream` is view-only (Replicator never returns data while streaming);
   add `--arm look` to show the shelf-looking pose. `ros_cell.py --livestream` keeps publishing its cameras.
 - The view: `config.yaml` `sim.viewport`.
 
@@ -108,10 +107,9 @@ The workstation renders; the laptop only shows a WebRTC stream.
 ## Isaac Sim 6.1 notes
 
 - `isaacsim.core.api` / `core.prims` still work but live in `extsDeprecated/`; the Franka example class isn't loaded,
-  so `cell.py` references the Franka USD directly ([I-004](DECISIONS.md#i-004)).
-- Set joint positions **and** drive targets, or the arm sags back to the drive targets ([I-005](DECISIONS.md#i-005)).
-- USD material colours are linear: an sRGB value used as-is renders much paler ([I-006](DECISIONS.md#i-006)).
+  so `cell.py` references the Franka USD directly.
+- Set joint positions **and** drive targets, or the arm sags back to the drive targets.
+- USD material colours are linear: an sRGB value used as-is renders much paler.
 - The finger mimic joint drifts under a large squeeze: the articulation runs 64 solver iterations (default 32).
-- Livestream: `omni.kit.livestream.app` on the default headless app; the bundled streaming app hung at start
-  ([I-003](DECISIONS.md#i-003)).
+- Livestream: `omni.kit.livestream.app` on the default headless app; the bundled streaming app hung at start.
 - The pip package ships agent guides: `.venv-sim/lib/python3.12/site-packages/isaacsim/skills/`.

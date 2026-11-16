@@ -32,7 +32,7 @@ gripper:                      # Franka Hand (stage 4, the task, the sim, MoveIt'
   finger_extension: 0.05      # fingers this much longer than stock (sim/cell.py + MoveIt URDF); TCP 0.1034 -> 0.1534
 
 robot:                        # Franka Panda joint poses (rad), used by the task and the sim
-  # home faces between the table and the shelf (joint 1 at -45 deg, D-035): both are a short turn away, and IK
+  # home faces between the table and the shelf (joint 1 at -45 deg): both are a short turn away, and IK
   # seeded from here lands in the natural elbow-up, wrist-down configuration
   home_joints: [-0.785, -0.785, 0.0, -2.356, 0.0, 1.571, 0.785]
   look_joints: [-1.257, -0.88, 0.217, -1.445, -0.143, 1.164, 1.193]   # wrist camera at (0.12, -0.12, 0.90) looking at (0.12, -0.64, 0.22)
@@ -67,9 +67,9 @@ place:                        # stage 5 (shelf placement): supports -> free spac
   per_support: 3              # best candidates kept per support
 
 sim:                          # Isaac Sim cell (sim/cell.py). World frame = robot base (panda_link0): z up, z = 0 is the table top
-  # Layout (D-035): the Panda is most comfortable 0.5-0.72 m out (top-down) and with the hand 0.1-0.6 m high (sideways
+  # Layout: the Panda is most comfortable 0.5-0.72 m out (top-down) and with the hand 0.1-0.6 m high (sideways
   # into the shelf), so the objects sit 0.5-0.7 m from the base and the working shelf boards at 0.05 / 0.45 m. Moving
-  # the shelf 10-20 cm further away cost placements (D-040). Long, narrow table and a floor-standing pantry: D-041.
+  # the shelf 10-20 cm further away cost placements. Long, narrow table and a floor-standing pantry.
   table_center: [0.60, 0.175] # xy of the table centre; its top is at z = 0
   table_size: [0.40, 0.95, 0.75]   # x 0.40..0.80, y -0.30..0.65, height
   objects:                    # YCB items on the table (assets/ycb/<name>). yaw_deg: fixed or [lo, hi] random per frame;
@@ -89,8 +89,8 @@ sim:                          # Isaac Sim cell (sim/cell.py). World frame = robo
   shelf_objects:              # items standing on the shelf boards (stage 5 must find the space around them)
     - {name: 004_sugar_box,       level: 1, x: -0.22, yaw_deg: 10}   # x along the shelf width, from its centre
     - {name: 077_rubiks_cube,     level: 2, x:  0.22, yaw_deg: -20}   # no potted meat can anywhere: YOLOE takes it
-                                                                       # for the tomato can (I-025, D-036)
-    - {name: 061_foam_brick,      level: 2, x: -0.15, yaw_deg: 0}    # not a pick target: no duplicate of a demo object (I-014)
+                                                                       # for the tomato can
+    - {name: 061_foam_brick,      level: 2, x: -0.15, yaw_deg: 0}    # not a pick target: no duplicate of a demo object
   wrist_camera:               # D455 on the Franka hand (stage 5): the arm moves to look_joints for the shelf shot
     mount_xyz: [0.0495, -0.0115, 0.066]   # colour lens in the panda_hand frame: body flat on the hand's +x side, glass flush
                                           # with the hand's front, long axis along the fingers' opening (y); looks along +z

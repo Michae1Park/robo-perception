@@ -1,6 +1,6 @@
 // Plane RANSAC shared by stage 3 (table plane, spatial_node) and stage 5 (shelf supports, place_node through the
 // Python binding). C++ port of vision/spatial.py fit_plane_ransac() and the sequential loop of
-// vision/place.py find_planes() (D-019). Results match the numpy version within tolerances, not bit for bit:
+// vision/place.py find_planes(). Results match the numpy version within tolerances, not bit for bit:
 // the random samples differ.
 #pragma once
 

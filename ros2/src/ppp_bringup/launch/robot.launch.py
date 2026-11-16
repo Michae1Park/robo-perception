@@ -1,6 +1,6 @@
 """The robot side of the cell: robot_state_publisher (Panda URDF), camera extrinsics as static TF (from
 config/calibration.yaml), and the ros2_control controllers. The controller_manager itself runs inside Isaac Sim
-(sim/ros_cell.py, D-015); on a real Panda franka_ros2 would host it and this file would stay the same.
+(sim/ros_cell.py); on a real Panda franka_ros2 would host it and this file would stay the same.
 
   ros2 launch ppp_bringup robot.launch.py [foxglove:=true]
 """

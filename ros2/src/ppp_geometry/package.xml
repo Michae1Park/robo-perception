@@ -2,7 +2,7 @@
 <package format="3">
   <name>ppp_geometry</name>
   <version>0.1.0</version>
-  <description>Plane RANSAC (C++, Eigen) shared by stages 3 and 5, with a pybind11 module (D-019).</description>
+  <description>Plane RANSAC (C++, Eigen) shared by stages 3 and 5, with a pybind11 module.</description>
   <maintainer email="parkmjb@gmail.com">Michael Park</maintainer>
   <license>MIT</license>
   <buildtool_depend>ament_cmake</buildtool_depend>

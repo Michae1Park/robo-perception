@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """The Isaac Sim cell, live over ROS 2 Jazzy: what a real cell would give the pipeline, plus ground truth for
-evaluation only (D-010). Same scene as scene.py (sim/cell.py), but it keeps running.
+evaluation only. Same scene as scene.py (sim/cell.py), but it keeps running.
 
   .venv-sim/bin/python sim/ros_cell.py                 # re-runs itself with /opt/ros/jazzy sourced
   .venv-sim/bin/python sim/ros_cell.py --seed 3 --rtf 0   # other object yaws; as fast as possible
-  .venv-sim/bin/python sim/ros_cell.py --livestream    # also stream the viewport to the WebRTC client (D-032)
-  .venv-sim/bin/python sim/ros_cell.py --livestream --overlay   # + draw pose estimates (D-034; the cameras see it too)
-  .venv-sim/bin/python sim/ros_cell.py --record output/rec/sim   # save the viewport view as JPEGs (demo video, D-045)
+  .venv-sim/bin/python sim/ros_cell.py --livestream    # also stream the viewport to the WebRTC client
+  .venv-sim/bin/python sim/ros_cell.py --livestream --overlay   # + draw pose estimates (the cameras see it too)
+  .venv-sim/bin/python sim/ros_cell.py --record output/rec/sim   # save the viewport view as JPEGs (demo video)
 
 Published (pipeline-facing, RealSense-style names; depth 16UC1 mm, aligned to colour):
   /camera/camera/color/image_raw, .../color/camera_info,
@@ -44,12 +44,12 @@ ap.add_argument('--seed', type=int, default=0, help='object yaws (each /sim/rese
 ap.add_argument('--rtf', type=float, default=1.0, help='real-time factor cap (0 = as fast as possible)')
 ap.add_argument('--camera-hz', type=float, default=10.0, help='camera publish rate (sim time)')
 ap.add_argument('--livestream', action='store_true',
-                help='also stream the viewport to the Isaac Sim WebRTC Streaming Client (D-032)')
+                help='also stream the viewport to the Isaac Sim WebRTC Streaming Client')
 ap.add_argument('--overlay', action='store_true',
-                help='draw pose estimates and placements in the scene (D-034). The cameras see the lines too, which '
-                     'can spoil detections (I-038): for watching and recording only')
+                help='draw pose estimates and placements in the scene. The cameras see the lines too, which '
+                     'can spoil detections: for watching and recording only')
 ap.add_argument('--record', metavar='DIR',
-                help='save the demo-video view (config sim.record) to DIR/<wall time ms>.jpg for a demo video (D-045). '
+                help='save the demo-video view (config sim.record) to DIR/<wall time ms>.jpg for a demo video. '
                      'Not with --livestream (streaming stalls Replicator)')
 ap.add_argument('--record-hz', type=float, default=15.0, help='--record frame rate (sim time)')
 ap.add_argument('--record-size', type=int, nargs=2, default=[1280, 720], metavar=('W', 'H'), help='--record image size')
@@ -343,7 +343,7 @@ class PoseOverlay:
 
 
 def refuse_second_clock(node, wait=2.0):
-    """Two sims both publishing /clock make sim time jump back and forth (TF_OLD_DATA everywhere, I-030)."""
+    """Two sims both publishing /clock make sim time jump back and forth (TF_OLD_DATA everywhere)."""
     t0 = time.monotonic()
     while time.monotonic() - t0 < wait:                     # give DDS discovery a moment
         rclpy.spin_once(node, timeout_sec=0.1)

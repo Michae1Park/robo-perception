@@ -1,4 +1,4 @@
-"""Perception, one node per stage (D-010), all request-driven (D-016):
+"""Perception, one node per stage, all request-driven:
 
   detect_node   (Python, YOLOE)          fixed camera        ~/detect
   FoundationPose (Isaac ROS 4.5, Docker)  one, mesh per call  /ppp/fp/...            (foundationpose:=true)
@@ -27,7 +27,7 @@ WRIST = '/wrist_camera/camera'
 
 
 def py_node(name, remappings=(), params=None, condition=None):
-    """Python nodes run on the repo's .venv (torch, ultralytics) with ROS sourced (I-012)."""
+    """Python nodes run on the repo's .venv (torch, ultralytics) with ROS sourced."""
     return Node(package='ppp_perception', executable=name, name=name, output='screen', prefix=VENV_PY,
                 remappings=list(remappings), parameters=[{'use_sim_time': True, **(params or {})}],
                 condition=condition)

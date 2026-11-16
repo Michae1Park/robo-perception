@@ -1,5 +1,5 @@
 #!/bin/bash
-# Isaac ROS 4.5 FoundationPose (D-012), one instance for every object (D-043), in the ppp-isaac-ros:4.5 container
+# Isaac ROS 4.5 FoundationPose, one instance for every object, in the ppp-isaac-ros:4.5 container
 # (scripts/install.sh builds it). The repo is mounted at its own path; the container runs docker/fp_run.sh.
 #   docker/foundationpose.sh [mustard_bottle]      (the mesh loaded at start; perception.launch.py runs this)
 #   docker/foundationpose.sh --prepare             (only fetch the models and build the engines: scripts/install.sh)

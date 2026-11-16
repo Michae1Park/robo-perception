@@ -1,6 +1,6 @@
-// Stage 3 as a ROS node (D-011, D-019): latest fixed-camera depth -> points in the robot base frame -> table plane
+// Stage 3 as a ROS node: latest fixed-camera depth -> points in the robot base frame -> table plane
 // (ppp_geometry RANSAC, normal within max_tilt_deg of base +z) -> occupancy grid over the table zone + the points
-// standing on the table. Request-driven (D-016): the ~AnalyzeTable service does the work; the grid is also
+// standing on the table. Request-driven: the ~AnalyzeTable service does the work; the grid is also
 // published for viewing. Same algorithm as vision/spatial.py, but in the calibrated base frame instead of a
 // frame made up from the plane.
 #include <Eigen/Geometry>

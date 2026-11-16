@@ -48,7 +48,7 @@ def moveit_config():
     ext = config()['gripper']['finger_extension']
     moveit.robot_description = {'robot_description': long_fingers(moveit.robot_description['robot_description'], ext)}
     # IK: pick_ik, searching globally for the valid solution that moves the joints least from the seed. MoveIt's
-    # default KDL restarts from random joint values and returns arbitrary, often flipped configurations (D-037)
+    # default KDL restarts from random joint values and returns arbitrary, often flipped configurations
     moveit.robot_description_kinematics = {'robot_description_kinematics': {'panda_arm': {
         'kinematics_solver': 'pick_ik/PickIkPlugin', 'kinematics_solver_timeout': 0.05, 'mode': 'global',
         'stop_optimization_on_valid_solution': False, 'position_threshold': 0.001, 'orientation_threshold': 0.01,

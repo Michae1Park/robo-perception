@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Load the fixed parts of the cell into MoveIt's planning scene: table, robot pedestal, pantry (posts + boards),
-floor. Geometry from config.yaml `sim:` - in a real cell these would be measured once (D-010). Objects on the table
+floor. Geometry from config.yaml `sim:` - in a real cell these would be measured once. Objects on the table
 and shelf are NOT added: perception finds them. Runs once and exits.
 """
 import os

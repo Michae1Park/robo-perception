@@ -1,7 +1,7 @@
 """Runs INSIDE the ppp-isaac-ros:4.5 container (docker/foundationpose.sh): one Isaac ROS FoundationPose pipeline
-(FoundationPoseNode + refine and score TensorRT nodes) in /ppp/fp for every object (D-043). The networks don't depend
+(FoundationPoseNode + refine and score TensorRT nodes) in /ppp/fp for every object. The networks don't depend
 on the object; pose_node sets the node's mesh_file_path before each request and the node reloads it. Only the
-requested object's mask ever reaches it (detect_node publishes on request, D-016).
+requested object's mask ever reaches it (detect_node publishes on request).
 
   inputs  /ppp/fp/image (rgb8), depth_image (32FC1 m), camera_info, segmentation (mono8)
   output  /ppp/fp/output (vision_msgs/Detection3DArray, pose of the mesh frame in the camera frame)

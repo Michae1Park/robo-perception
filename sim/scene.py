@@ -102,7 +102,7 @@ def render_overview(world, franka, objects, shelf_objects, cfg, rng, look):
 
 def stream(world, cfg):
     """View-only: the viewport (not the RGB-D sensor) is what the WebRTC client shows. Replicator annotators
-    never return data while streaming, so --livestream does not capture (I-002)."""
+    never return data while streaming, so --livestream does not capture."""
     set_viewport(cfg)
     print('[sim] streaming on TCP 49100 / UDP 47998 - connect the Isaac Sim WebRTC Streaming Client '
           'to this machine\'s IP. Ctrl+C to quit.', flush=True)

@@ -1,6 +1,6 @@
 # Three images from one file; the build context is the repo root.
 #
-#   isaac_ros        Isaac ROS 4.5 FoundationPose (D-012). Development: FoundationPose runs in it with the repo mounted
+#   isaac_ros        Isaac ROS 4.5 FoundationPose. Development: FoundationPose runs in it with the repo mounted
 #                      docker build -f docker/Dockerfile --target isaac_ros -t ppp-isaac-ros:4.5 .   (scripts/install.sh)
 #   foundationpose   deployment: isaac_ros + the meshes and its launch file, at /opt/ppp
 #   app              deployment: everything else (ROS 2 + MoveIt, .venv, Isaac Sim, code, built workspace), at /opt/ppp
@@ -9,7 +9,7 @@
 # Both deployment images keep the repo at /opt/ppp: pose_node hands FoundationPose mesh paths.
 
 # NVIDIA's Jazzy base image (CUDA 13.0, TensorRT 10.13, driver 580+) with the apt repo moved from release-4.0 to
-# release-4.5. Installing at build time avoids I-011: the GL/EGL files that clash are only bind-mounted by the NVIDIA
+# release-4.5. Installing at build time avoids a clash: the GL/EGL files involved are only bind-mounted by the NVIDIA
 # runtime in a running container.
 FROM nvcr.io/nvidia/isaac/ros:noble-ros2_jazzy_d3e84470d576702a380478a513fb3fc6-amd64 AS isaac_ros
 RUN rm -f /etc/apt/sources.list.d/yarn.list \

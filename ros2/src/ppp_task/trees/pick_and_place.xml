@@ -3,8 +3,8 @@
      Recover after a failure. Poses are TCP poses (between the finger pads; +z = approach) in panda_link0; *_q are
      joint configurations from SelectPlans' IK chain. View / edit with Groot2.
 
-     Look before you pick (D-023): the grasp has to suit the place too, so the shelf is looked at first and a grasp +
-     placement pair is chosen together. Stage 5 offers placements for every stable rest pose, upright first (D-031). -->
+     Look before you pick: the grasp has to suit the place too, so the shelf is looked at first and a grasp +
+     placement pair is chosen together. Stage 5 offers placements for every stable rest pose, upright first. -->
 <root BTCPP_format="4">
 
   <BehaviorTree ID="PickAndPlace">
@@ -67,7 +67,7 @@
     </Sequence>
   </BehaviorTree>
 
-  <!-- After a failure (same blackboard). Never drop the object somewhere random (D-030): still in the hand -> put it
+  <!-- After a failure (same blackboard). Never drop the object somewhere random: still in the hand -> put it
        back where it was picked; then home (holding it if putting it back failed). -->
   <BehaviorTree ID="Recover">
     <Sequence>

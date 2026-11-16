@@ -1,11 +1,11 @@
 """Stage 5 node: where on the shelf does the object fit, and how? Wrist-camera depth -> horizontal supports -> free
-space and headroom per support -> for each stable rest pose of the object's mesh (upright first, D-031), the
-placement points with room for it, most clearance first. No shelf model (D-009, D-020).
+space and headroom per support -> for each stable rest pose of the object's mesh (upright first), the
+placement points with room for it, most clearance first. No shelf model.
 
 Service ~/get_placements (ppp_interfaces/GetPlacements): the task moves the arm to its "look at the shelf" pose,
 then asks with not_before = the time the arm stopped; the node waits for a wrist frame at least that new. The
 camera pose comes from TF at the frame's stamp (forward kinematics + wrist hand-eye calibration).
-Supports are found by the C++ sequential RANSAC (ppp_geometry, D-019); the rest is vision/place.py.
+Supports are found by the C++ sequential RANSAC (ppp_geometry); the rest is vision/place.py.
 """
 import threading
 

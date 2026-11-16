@@ -128,7 +128,7 @@ Docker deployment, each install step, remote viewing and troubleshooting: [Getti
 | 3 Table | Table plane from 52 % of the points; recovered bottle height 92 mm vs. 96 mm true (pose and plane agree) |
 | 4 Grasp | 2 of 8 candidates feasible; best approaches 2° from vertical |
 | 5 Place | The three visible pantry boards found at their true heights (−0.35 / 0.05 / 0.45 m) · 6 placements ranked by clearance · 0.2 s |
-| Whole task | Randomised episodes, perception to placement: **mustard 10/10, tomato can 8/10** (stood upright, 10 episodes, two-board shelf) · 3/3 each in the pantry cell ([D-041](docs/DECISIONS.md#d-041)) · 77 % of moves a single straight joint-space line · all five table objects: **10/15** in 3 episodes, every failure a carry into the filling pantry ([I-039](docs/DECISIONS.md#i-039)) |
+| Whole task | Randomised episodes, perception to placement: **mustard 10/10, tomato can 8/10** (stood upright, 10 episodes, two-board shelf) · 3/3 each in the pantry cell · 77 % of moves a single straight joint-space line · all five table objects: **10/15** in 3 episodes, every failure a carry into the filling pantry |
 
 
 Stage-by-stage details, numbers and failure cases: each guide in [Docs](#docs).
@@ -146,6 +146,6 @@ Stage-by-stage details, numbers and failure cases: each guide in [Docs](#docs).
 | 3 · Perception nodes | One node per stage; shared C++ RANSAC for stages 3 and 5 | ✅ |
 | 4 · Task | Behavior tree: look at the shelf → pick from the table → place | ✅ |
 | 4b · Clean motions | Reachable layout, longer fingers, chained IK + straight joint-space moves | ✅ 18/20 placed (was 9/16) |
-| 5 · Robustness | Hand-eye calibration, sensor noise, vision checks (D-039), success rate over randomised episodes | 🗺️ Next |
+| 5 · Robustness | Hand-eye calibration, sensor noise, vision checks, success rate over randomised episodes | 🗺️ Next |
 
 </details>

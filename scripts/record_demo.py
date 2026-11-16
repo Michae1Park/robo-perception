@@ -1,5 +1,5 @@
 """Record the demo: drive the prompt UI (an example image, then a text prompt; --order) in a headless Chrome and record
-the page, while the sim records its own view. scripts/demo_gif.py then stacks the two and makes the GIFs (D-045).
+the page, while the sim records its own view. scripts/demo_gif.py then stacks the two and makes the GIFs.
 
   1  .venv-sim/bin/python sim/ros_cell.py --record output/rec/sim --record-size 1920 1080
   2  source ros2/install/setup.bash && ros2 launch ppp_bringup all.launch.py eval:=true

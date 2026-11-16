@@ -1,12 +1,12 @@
 """Stage 1 node: YOLOE-seg on the fixed camera, prompted by one example image per target (or a phrase).
 Default "visual+text": the example image finds candidates, a text-prompt model checks what each one is (a lookalike
-- the potted meat can for the tomato can - is rejected rather than picked; see docs/DECISIONS.md).
+- the potted meat can for the tomato can - is rejected rather than picked).
 
 Service ~/detect (ppp_interfaces/Detect): best detection of the requested target in the latest RGB-D frame.
 With publish_for_pose, that exact frame (RGB, depth, camera_info) and the mask go out with one stamp on
   /ppp/fp/{image, depth_image, camera_info, segmentation}
-- FoundationPose's inputs (D-016: it runs on every mask it receives, so masks are only published on request; pose_node
-has loaded the target's mesh first, D-043). Also publishes ~/overlay (the detection drawn on the frame) for viewing.
+- FoundationPose's inputs (it runs on every mask it receives, so masks are only published on request; pose_node
+has loaded the target's mesh first). Also publishes ~/overlay (the detection drawn on the frame) for viewing.
 
 Service ~/set_prompt (ppp_interfaces/SetPrompt): a user's prompt (a phrase, or an example image + box) says WHICH
 object; the library says WHAT it is. The prompt's best detection in the latest frame must overlap a target found by
@@ -31,7 +31,7 @@ from .common import REPO, image_to_numpy, load_config, numpy_to_image, ycb_name
 
 REFS = os.path.join(REPO, 'data', 'multi_object_scene', 'refs')   # <ycb name>.png + .json: the example images
 CELL_REFS = os.path.join(REPO, 'data', 'cell_refs')   # the same, for objects not in that scene: taken once from the
-                                                      # cell's fixed camera (rendered side views matched weakly, D-043)
+                                                      # cell's fixed camera (rendered side views matched weakly)
 
 
 def ref_image(target):

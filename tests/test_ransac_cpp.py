@@ -1,4 +1,4 @@
-"""D-019: the C++ RANSAC (ppp_geometry, through its pybind11 module) matches vision/'s numpy version on recorded sim
+"""The C++ RANSAC (ppp_geometry, through its pybind11 module) matches vision/'s numpy version on recorded sim
 frames: plane normal within 0.5 deg, offset within 2 mm, inlier count within 1%. Different random samples, so
 results are compared, not bits.
 

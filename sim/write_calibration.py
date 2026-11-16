@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Write the camera extrinsics the ROS pipeline uses (ros2/src/ppp_bringup/config/calibration.yaml) from the sim's
-ground truth in config.yaml `sim:`. A STAND-IN for hand-eye calibration (I-018): a real cell would measure these.
+ground truth in config.yaml `sim:`. A STAND-IN for hand-eye calibration: a real cell would measure these.
 
   .venv/bin/python sim/write_calibration.py
 
@@ -32,8 +32,7 @@ def main():
     cam, wrist = cfg['camera'], cfg['wrist_camera']
     T_base_cam = tf.look_at(cam['eye'], cam['target'])    # sim world = robot base (panda_link0)
     T_hand_cam = tf.make_T(tf.rot_z(np.deg2rad(wrist['mount_yaw_deg'])), wrist['mount_xyz'])
-    doc = {'source': 'sim ground truth (config.yaml sim:) - STAND-IN for hand-eye calibration, see '
-                     'docs/DECISIONS.md I-018',
+    doc = {'source': 'sim ground truth (config.yaml sim:) - STAND-IN for hand-eye calibration',
            'fixed_camera': entry('panda_link0', 'camera_color_optical_frame', T_base_cam),
            'wrist_camera': entry('panda_hand', 'wrist_camera_color_optical_frame', T_hand_cam)}
     with open(OUT, 'w') as f:

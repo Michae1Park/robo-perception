@@ -106,4 +106,4 @@ above it (0.95 m) is out of the wrist camera's view; MoveIt still has it, so a p
 - **Headroom is measured to the top of the board above.** We only see board tops, so headroom includes the board's own thickness (400 mm measured, 380 mm real). Keep `hand_clearance` generous.
 - **No IK / path check.** "Within reach" is a distance, not a motion plan; placing on the bottom board means reaching in under the top one.
 - **Upright only, round footprint.** The playground models the object as a cylinder around its upright footprint, so any
-  yaw fits. The ROS `place_node` also offers the other stable rest poses of the mesh ([D-031](DECISIONS.md#d-031)).
+  yaw fits. The ROS `place_node` also offers the other stable rest poses of the mesh.

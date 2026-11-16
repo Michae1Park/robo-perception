@@ -85,7 +85,7 @@ double Context::opening()
 bool Context::wait_settled(double max_wait_s)
 {
   // at rest = no joint moved more than 0.5 mrad over 0.1 s of sim time (by position: Isaac's joint velocities are
-  // unreliable when something blocks the robot, I-019)
+  // unreliable when something blocks the robot)
   auto clock = node->get_clock();
   const auto start = clock->now();
   Joints ref;

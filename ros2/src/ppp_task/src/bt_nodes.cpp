@@ -251,7 +251,7 @@ public:
       return fail("gripper goal rejected");
     }
     // Done when the controller reports a result, or when the finger has stopped for 0.5 s (closed on an object:
-    // Isaac reports finger velocity while blocked, so the controller never sees the stall, I-019). The goal stays
+    // Isaac reports finger velocity while blocked, so the controller never sees the stall). The goal stays
     // active, so the fingers keep squeezing until the next command.
     auto res = ctx_->gripper->async_get_result(gh.get());
     auto clock = ctx_->node->get_clock();

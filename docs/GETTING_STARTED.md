@@ -316,6 +316,6 @@ The extensions are built for the repo's path: after moving or re-cloning the rep
 | `config.yaml` | Every tunable parameter, per stage and for the sim |
 | `data/` | Multi-object RGB-D scene (BOP YCB-Video) + reference crops; sim captures (generated) |
 | `scripts/` | `install.sh` (everything, one script), YCB mesh download + preparation |
-| `docs/` | Stage guides, sim guide, decision log, figures |
+| `docs/` | Stage guides, sim and ROS guides, figures |
 | `tests/` | Unit tests for `vision/` + C++/numpy RANSAC equivalence (`pytest`, no GPU) |
 

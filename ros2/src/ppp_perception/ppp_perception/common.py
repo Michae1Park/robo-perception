@@ -1,6 +1,6 @@
 """Shared helpers for the perception nodes: the repo's vision/ package, object names, message <-> numpy.
 
-The nodes run on the repo's .venv Python (torch, ultralytics, numpy 2) with ROS 2 Jazzy sourced (I-012); the
+The nodes run on the repo's .venv Python (torch, ultralytics, numpy 2) with ROS 2 Jazzy sourced; the
 launch files set PPP_REPO and use .venv/bin/python as the interpreter.
 """
 import os

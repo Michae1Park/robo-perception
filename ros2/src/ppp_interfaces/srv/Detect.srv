@@ -1,6 +1,6 @@
 # Stage 1: find the prompted object in the latest fixed-camera frame (YOLOE).
 string target            # object name, e.g. "mustard_bottle" (visual prompt: data/.../refs/<ycb name>.png)
-bool publish_for_pose    # also publish the frame + mask on /ppp/fp/<target>/... for FoundationPose (D-016)
+bool publish_for_pose    # also publish the frame + mask on /ppp/fp/<target>/... for FoundationPose
 ---
 bool found
 float32 score

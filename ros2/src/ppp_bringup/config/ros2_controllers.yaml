@@ -1,5 +1,5 @@
-# ros2_control for the Panda in Isaac Sim: the controller_manager runs inside Isaac (isaacsim.ros2.control,
-# D-015), loaded by sim/ros_cell.py; the controllers are spawned by sim.launch.py. On a real Panda the same
+# ros2_control for the Panda in Isaac Sim: the controller_manager runs inside Isaac (isaacsim.ros2.control),
+# loaded by sim/ros_cell.py; the controllers are spawned by sim.launch.py. On a real Panda the same
 # controllers would run under franka_ros2 - only the hardware plugin differs.
 controller_manager:
   ros__parameters:
@@ -25,7 +25,7 @@ panda_arm_controller:
 # /panda_hand_controller/gripper_cmd (control_msgs/GripperCommand), position = one finger's opening (0-0.04 m).
 # No stall handling: on a stall the controller holds the fingers where they are, which takes the squeeze off a
 # grasped object (it then slips out in transit). The goal stays active and keeps squeezing; the task sees the
-# fingers stop by their position (I-019).
+# fingers stop by their position.
 panda_hand_controller:
   ros__parameters:
     joint: panda_finger_joint1

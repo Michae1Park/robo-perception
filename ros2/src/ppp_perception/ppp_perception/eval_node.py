@@ -1,4 +1,4 @@
-"""Evaluation only (D-010): the one node that reads the sim's ground truth (/sim/gt/*). Nothing in the pipeline may
+"""Evaluation only: the one node that reads the sim's ground truth (/sim/gt/*). Nothing in the pipeline may
 depend on it - the task never calls it; test harnesses and episode runners do.
 
   - scores every pose_node estimate (~/pose) against the ground-truth object pose at the same time:

@@ -117,7 +117,7 @@ def build_scene(cfg, gripper_cfg):
 
 
 def set_drives(stage, arm, g):
-    """Joint drives closer to a real Franka than the asset's (D-026, D-035). Arm: franka.usd's damping makes it trail
+    """Joint drives closer to a real Franka than the asset's. Arm: franka.usd's damping makes it trail
     a moving trajectory by centimetres. Hand: the asset caps the finger drive at 7.2 N; a real Franka Hand squeezes
     with 70 N continuous / 140 N peak. The drive pushes with stiffness x (commanded - actual opening), capped at
     max_force: closing (command 0) on a 4-8 cm object saturates it. panda_finger_joint2 mimics joint1."""

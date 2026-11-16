@@ -1,10 +1,10 @@
 """Stage 2 node: EstimatePose = detect the target, then its 6-DoF pose from FoundationPose.
 
 Service ~/estimate_pose (ppp_interfaces/EstimatePose), one request at a time:
-  1. load the target's mesh into the one FoundationPose instance (its mesh_file_path parameter, D-043)
+  1. load the target's mesh into the one FoundationPose instance (its mesh_file_path parameter)
   2. detect_node ~/detect with publish_for_pose -> the frame + mask go to /ppp/fp/...
   3. wait for FoundationPose's answer on /ppp/fp/output (vision_msgs/Detection3DArray) with that frame's stamp
-     (Isaac ROS 4.5 in its container: D-012, D-016)
+     (Isaac ROS 4.5 in its container)
   4. camera -> base frame through TF (calibrated extrinsics), returned and published on ~/pose
 """
 import threading

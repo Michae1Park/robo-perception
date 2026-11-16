@@ -42,7 +42,7 @@ ROS_PKGS=(ros-jazzy-ros-base ros-jazzy-moveit ros-jazzy-moveit-resources-panda-m
 APT_PKGS=(build-essential cmake git git-lfs curl ca-certificates gnupg python3-venv python3-dev ffmpeg)
 NV_DIR=third_party/FoundationPose
 NV_COMMIT=a1b694b
-NV_IMAGE=shingarey/foundationpose_custom_cuda121:latest   # NVlabs' image rebuilt for CUDA 12.1 GPUs (D-051)
+NV_IMAGE=shingarey/foundationpose_custom_cuda121:latest   # NVlabs' image rebuilt for CUDA 12.1 GPUs
 NV_WEIGHTS_URL=https://drive.google.com/drive/folders/1DFezOAD0oD1BblsXVxqDsl8fj0qzB82i
 NV_WEIGHTS_SHA256=(   # refiner + scorer, as NVlabs' Drive serves them
   "774700586ddc435d408fc01c9809c43e151232936369dfbea0f0f964ba471d60  2023-10-28-18-33-37/model_best.pth"
@@ -182,7 +182,7 @@ step_stage2() {
   echo "NVlabs FoundationPose container ready"
 }
 
-step_scene() {   # Isaac Sim keeps compiled shaders in .venv-sim's kit/cache, per GPU + driver (D-053)
+step_scene() {   # Isaac Sim keeps compiled shaders in .venv-sim's kit/cache, per GPU + driver
   local out; out=$(mktemp -d)
   .venv-sim/bin/python sim/scene.py --out "$out"
   rm -rf "$out"

@@ -2,7 +2,7 @@
 <package format="3">
   <name>ppp_task</name>
   <version>0.1.0</version>
-  <description>Task manager (BehaviorTree.CPP v4, D-014): pick the prompted object from the table, look at the shelf,
+  <description>Task manager (BehaviorTree.CPP v4): pick the prompted object from the table, look at the shelf,
     place it where stage 5 finds room. Motion through MoveIt 2.</description>
   <maintainer email="parkmjb@gmail.com">Michael Park</maintainer>
   <license>MIT</license>
