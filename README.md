@@ -8,6 +8,7 @@
     <a href="https://developer.nvidia.com/isaac/sim"><img src="https://img.shields.io/badge/Isaac%20Sim-6.1-76B900.svg?logo=nvidia&logoColor=white" alt="Isaac Sim 6.1"></a>
     <a href="https://docs.ros.org/en/jazzy/"><img src="https://img.shields.io/badge/ROS%202-Jazzy-22314E.svg?logo=ros" alt="ROS 2 Jazzy"></a>
     <a href="https://moveit.picknik.ai/"><img src="https://img.shields.io/badge/MoveIt-2-orange.svg" alt="MoveIt 2"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT"></a>
   </p>
 </p>
 
